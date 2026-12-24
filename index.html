@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UT ART — 精选网页设计系统与提示词画册</title>
+  <meta name="description" content="温润美术馆画册风网页设计提示词典藏馆，收录 28 套精选 DESIGN.md 提示词与实机演示视频，一键复制。" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css?v=waves-3" />
+</head>
+<body>
+  <!-- Subtle Paper Grain Overlay -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#top" class="brand-lockup" aria-label="UT ART 首页">
+        <span class="brand-seal" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none">
+            <rect x="1.5" y="1.5" width="25" height="25" rx="4" stroke="currentColor" stroke-width="1.25" />
+            <rect x="4.5" y="4.5" width="19" height="19" rx="2" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.45" />
+            <path d="M9.5 9.5V15.4C9.5 17.5 11.1 18.8 13.1 18.8C15.1 18.8 16.7 17.5 16.7 15.4V9.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" />
+            <path d="M18.6 9.8H21.2M19.9 9.8V18.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-wordmark">UT ART</span>
+      </a>
+
+      <nav class="header-nav" aria-label="主导航">
+        <a href="#atlas" class="nav-link" data-nav="atlas">馆藏图鉴</a>
+        <a href="#about" class="nav-link" data-nav="about">关于</a>
+        <a
+          href="https://www.xiaohongshu.com/user/profile/6a0af2f50000000002000c03"
+          class="nav-pill-cta"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>小红书</span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO SECTION: 4-Layer Wave-Embedded Gallery (Misty Wave BG -> Tilted MP4 Marquee -> Sea Mist -> Impasto Wave FG) -->
+    <section class="hero-section" id="heroSection">
+      <!-- Layer 1 (z-1): Distant Misty Oil-Painted Waves Backdrop (Behind Cards) -->
+      <div class="hero-wave-bg" id="heroWaveBg" aria-hidden="true"></div>
+
+      <div class="hero-copy">
+        <h1 class="hero-subtitle-h1">把好设计写给 AI 看</h1>
+        <p class="hero-subtitle">
+          收录精选网页设计系统提示词与实机演示视频，一键复制完整
+          <code>DESIGN.md</code>，重塑 AI 生成网站的审美上限。持续更新中...
+        </p>
+        <div class="hero-actions">
+          <a href="#atlas" class="btn-pill btn-primary">
+            <span>探索馆藏图鉴</span>
+            <span class="btn-icon" aria-hidden="true">↓</span>
+          </a>
+          <button type="button" class="btn-pill btn-outline" id="heroIndexBtn">
+            <span>切换目录视图</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive Sandwiched Wave Stage -->
+      <div class="hero-stage" id="heroStage">
+        <!-- Layer 2 (z-3): Opposing Tilted MP4 Showcase Rows (Alpha-feathered edges so waves show through!) -->
+        <div class="marquee-mask-h">
+          <div class="marquee-mask-v">
+            <div class="marquee-plane" id="marqueePlane">
+              <div class="marquee-tilted-wrap" id="marqueeTiltedWrap">
+                <div class="marquee-row marquee-row--left" id="marqueeRow1" aria-label="精选作品第一排展示"></div>
+                <div class="marquee-row marquee-row--right" id="marqueeRow2" aria-label="精选作品第二排展示"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Layer 3 (z-5): Soft Horizon Sea-Mist Veil (Melts Row 1 upper edge into the misty sky) -->
+        <div class="hero-sea-mist" id="heroSeaMist" aria-hidden="true"></div>
+
+        <!-- Layer 4 (z-7): Impasto Cresting Foreground Waves PNG (Click-through occlusion in front of cards!) -->
+        <div class="hero-wave-fg-wrap" aria-hidden="true">
+          <img
+            src="./assets/hero/waves-fg.png"
+            alt=""
+            class="hero-wave-fg"
+            id="heroWaveFg"
+            loading="eager"
+            decoding="sync"
+          />
+        </div>
+
+        <!-- Seamless Bottom Blend into Atlas Warm Linen -->
+        <div class="hero-bottom-blend" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- COLLECTION ATLAS SECTION -->
+    <section class="atlas-section" id="atlas">
+      <div class="section-shell">
+        <div class="atlas-header">
+          <div>
+            <h2 class="section-title">免费的精选网页设计风格与提示词</h2>
+            <p class="section-lead">
+              每一套风格均附带完整的色彩、字阶、间距与组件 <code>DESIGN.md</code> 规范，点击视频画幅即可全屏观看与一键复制。
+            </p>
+          </div>
+        </div>
+
+        <!-- Sticky-Ready Single-Row Multi-Control Filter Bar -->
+        <div class="atlas-toolbar" id="atlasToolbar">
+          <div class="category-pills" id="categoryPills" role="tablist" aria-label="按风格分类筛选"></div>
+
+          <div class="toolbar-utilities">
+            <!-- Theme Filter Segmented Pill -->
+            <div class="segmented-mini" role="group" aria-label="按亮暗色调筛选">
+              <button type="button" class="seg-btn is-active" data-theme-filter="all">全部</button>
+              <button type="button" class="seg-btn" data-theme-filter="light">浅</button>
+              <button type="button" class="seg-btn" data-theme-filter="dark">深</button>
+            </div>
+
+            <!-- Compact Search Box -->
+            <label class="search-pill" aria-label="搜索设计风格">
+              <svg class="search-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="7.2" cy="7.2" r="5" />
+                <path d="M11 11L14.2 14.2" stroke-linecap="round" />
+              </svg>
+              <input type="search" id="searchInput" placeholder="搜索风格、色系…" autocomplete="off" />
+            </label>
+
+            <!-- Grid / Index Dual View Switcher -->
+            <div class="segmented-view" role="group" aria-label="视图切换">
+              <button type="button" class="view-btn is-active" data-view="grid" aria-pressed="true">网格</button>
+              <button type="button" class="view-btn" data-view="index" aria-pressed="false">目录</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grid View Container (MP4 Video Cards) -->
+        <div class="atlas-grid" id="atlasGrid" aria-live="polite"></div>
+
+        <!-- Book Index View Container (MP4 Video Sticky Preview) -->
+        <div class="atlas-index is-hidden" id="atlasIndex" aria-live="polite">
+          <div class="index-list" id="indexList"></div>
+          <aside class="index-preview-col" aria-label="悬停预览画幅">
+            <div class="index-preview-frame" id="indexPreviewFrame">
+              <div class="index-preview-stage" id="indexPreviewStage"></div>
+              <div class="index-preview-caption" id="indexPreviewCaption"></div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Empty Search State -->
+        <div class="atlas-empty is-hidden" id="atlasEmpty">
+          <p class="empty-title">暂无匹配的馆藏风格</p>
+          <p class="empty-desc">尝试切换分类或清空搜索词。</p>
+          <button type="button" class="btn-pill btn-outline" id="resetFiltersBtn">重置全部筛选</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLOPHON / ABOUT SECTION -->
+    <section class="colophon-section" id="about">
+      <div class="section-shell">
+        <div class="colophon-card">
+          <div class="colophon-left">
+            <h2 class="colophon-title">为什么做 UT ART？</h2>
+            <p class="colophon-body">
+              AI 已经能让任何人几分钟写出一个能跑的网页，但“能跑”与“令人驻足”之间，差的是一套真正克制而自洽的设计系统。
+              <code>UT ART</code> 收集并整理了我持续打磨的网页设计参考规范（<code>DESIGN.md</code>）与实机演示视频——不贩卖焦虑、不藏私，复制整段提示词交给 Claude、Cursor、Codex 或 Antigravity，即可让你的下一个页面拥有美术馆画册般的完成度。
+            </p>
+            <div class="colophon-how">
+              <div class="how-step">
+                <span class="how-num">01</span>
+                <span>挑选契合产品气质的视觉流派与色板</span>
+              </div>
+              <div class="how-step">
+                <span class="how-num">02</span>
+                <span>一键复制完整 <code>DESIGN.md</code> 设计规范</span>
+              </div>
+              <div class="how-step">
+                <span class="how-num">03</span>
+                <span>附带你的业务文案发给 AI，生成高统一网页</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="colophon-right">
+            <div class="curator-name">UT Studio</div>
+            <p class="curator-bio">
+              独立全栈与 AI 设计探索者，专注高审美交互、设计系统工程化与 AI 驱动的网页体验。持续扩充精选网页美学画册。
+            </p>
+            <div class="social-links">
+              <a
+                href="https://www.xiaohongshu.com/user/profile/6a0af2f50000000002000c03"
+                class="social-chip"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                小红书 ↗
+              </a>
+            </div>
+            <p class="colophon-footnote">
+              UT ART · Edition 01 · 持续更新中
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FULL-SCREEN EXHIBITION INSPECTION MODAL (MP4 Video Stage) -->
+  <div
+    class="modal-backdrop"
+    id="inspectionModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalWorkTitle"
+    hidden
+  >
+    <div class="modal-layout" id="modalLayout">
+      <!-- Left Exhibition Video Stage -->
+      <div class="modal-stage-pane">
+        <!-- Minimal Floating Control Bar -->
+        <div class="stage-topbar">
+          <div class="stage-pill-group">
+            <button type="button" class="stage-pill-btn" id="modalCloseBtn">
+              <span aria-hidden="true">←</span>
+              <span>返回画廊</span>
+              <kbd>Esc</kbd>
+            </button>
+          </div>
+
+          <div class="stage-pill-group">
+            <button type="button" class="stage-pill-btn stage-mobile-nav" id="modalMobilePrevBtn" aria-label="上一件作品">
+              <span aria-hidden="true">‹</span>
+            </button>
+            <button type="button" class="stage-pill-btn stage-mobile-nav" id="modalMobileNextBtn" aria-label="下一件作品">
+              <span aria-hidden="true">›</span>
+            </button>
+            <button type="button" class="stage-pill-btn" id="toggleSidebarBtn">
+              <span id="toggleSidebarLabel">收起侧栏</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Framed MP4 Video Canvas -->
+        <div class="stage-canvas-wrap" id="stageCanvasWrap">
+          <button type="button" class="stage-nav-arrow stage-nav-arrow--prev" id="modalPrevBtn" aria-label="上一件作品 (←)">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M10 3.5L5.5 8L10 12.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <div class="stage-frame stage-frame--video" id="stageFrame">
+            <!-- MP4 <video> dynamically mounted here -->
+          </div>
+
+          <button type="button" class="stage-nav-arrow stage-nav-arrow--next" id="modalNextBtn" aria-label="下一件作品 (→)">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M6 3.5L10.5 8L6 12.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Warm-Paper Info & Prompt Sidebar -->
+      <aside class="modal-sidebar" id="modalSidebar">
+        <div class="sidebar-scroll">
+          <div class="sidebar-meta-row">
+            <span class="sidebar-number" id="modalNumber">No.01</span>
+            <span class="sidebar-category" id="modalCategory">暗夜精密</span>
+          </div>
+
+          <h2 class="sidebar-title" id="modalWorkTitle">Dala</h2>
+          <p class="sidebar-tagline" id="modalTagline">constellation floating on black velvet</p>
+
+          <!-- Interactive Color Token Swatches -->
+          <div class="sidebar-swatches" id="modalSwatches"></div>
+
+          <div class="sidebar-rule"></div>
+
+          <div class="sidebar-block">
+            <h3 class="sidebar-label">设计摘要</h3>
+            <p class="sidebar-summary" id="modalSummary"></p>
+          </div>
+
+          <div class="sidebar-block sidebar-prompt-block">
+            <div class="sidebar-label-row">
+              <h3 class="sidebar-label">完整提示词 · DESIGN.md</h3>
+              <span class="prompt-lines-tag" id="modalLineCount">345 行</span>
+            </div>
+            <pre class="prompt-box" id="modalPromptBox"></pre>
+          </div>
+        </div>
+
+        <!-- Pinned Bottom Action Bar -->
+        <div class="sidebar-footer">
+          <button type="button" class="btn-copy-prompt" id="modalCopyBtn">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="5.2" y="5.2" width="8.6" height="8.6" rx="1.8" />
+              <path d="M10.8 5.2V3.6C10.8 2.83 10.17 2.2 9.4 2.2H3.6C2.83 2.2 2.2 2.83 2.2 3.6V9.4C2.2 10.17 2.83 10.8 3.6 10.8H5.2" />
+            </svg>
+            <span id="modalCopyLabel">一键复制完整 Prompt</span>
+          </button>
+          <button type="button" class="btn-download-md" id="modalDownloadBtn" title="下载 DESIGN.md 文件" aria-label="下载 DESIGN.md 文件">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M8 2.5V10.5M8 10.5L4.8 7.3M8 10.5L11.2 7.3" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M2.8 12.8H13.2" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Museum Toast Feedback -->
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+  <script src="./wave-parallax.js"></script>
+  <script src="./app.js?v=catalog-2"></script>
+</body>
+</html>
