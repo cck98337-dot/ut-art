@@ -27,6 +27,18 @@
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
+  --hero-ink-primary: #181a18;
+  --hero-ink-secondary: #2e302c;
+  --hero-code-bg: rgba(24, 26, 24, 0.06);
+  --hero-code-border: rgba(24, 26, 24, 0.08);
+  --hero-btn-primary-bg: #181a18;
+  --hero-btn-primary-fg: #f8f7f3;
+  --hero-btn-primary-border: #181a18;
+  --hero-btn-outline-bg: rgba(255, 255, 255, 0.72);
+  --hero-btn-outline-fg: #181a18;
+  --hero-btn-outline-border: #d3cec3;
+  --climb-k: 0;
+
   --ease-museum: cubic-bezier(0.22, 1, 0.36, 1);
   --shadow-card: 0 12px 30px -14px rgba(24, 26, 24, 0.14), 0 2px 6px rgba(24, 26, 24, 0.04);
   --shadow-card-hover: 0 24px 48px -18px rgba(24, 26, 24, 0.22), 0 4px 12px rgba(24, 26, 24, 0.06);
@@ -41,7 +53,7 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--bg-linen);
+  background-color: #070f0b;
   color: var(--ink-primary);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -50,9 +62,9 @@ html {
 
 body {
   margin: 0;
-  background-color: var(--bg-linen);
+  background-color: #070f0b;
   color: var(--ink-primary);
-  overflow-x: hidden;
+  overflow-x: clip;
   line-height: 1.6;
 }
 
@@ -111,6 +123,35 @@ code {
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom-color: var(--border-hairline);
+}
+
+.site-header.is-in-hero,
+.site-header.is-in-hero.is-scrolled {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom-color: transparent;
+}
+
+.site-header.is-in-hero.is-hero-unpinned {
+  background: rgba(7, 15, 11, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom-color: rgba(246, 244, 239, 0.08);
+}
+
+.site-header.is-in-hero .brand-seal,
+.site-header.is-in-hero .brand-wordmark {
+  color: var(--hero-ink-primary);
+}
+
+.site-header.is-in-hero .nav-link {
+  color: var(--hero-ink-secondary);
+}
+
+.site-header.is-in-hero .nav-link:hover,
+.site-header.is-in-hero .nav-link.is-active {
+  color: var(--hero-ink-primary);
 }
 
 .header-inner {
@@ -188,112 +229,124 @@ code {
 }
 
 /* ==========================================================================
-   HERO SECTION (4-Layer Wave-Embedded Gallery Sandwich)
+   HERO SECTION (Climbing Snow Ridge Sticky Stage)
    ========================================================================== */
-.hero-section {
+.hero-section.hero-runway {
   position: relative;
-  min-height: 100vh;
-  padding-top: 96px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  overflow: hidden;
-  background-color: #f2ede3;
+  height: 280vh;
+  background-color: #070f0b;
   isolation: isolate;
 }
 
-/* Layer 1 (z-1): Full-bleed misty oil-painted waves backdrop BEHIND the cards */
-.hero-wave-bg {
-  position: absolute;
-  inset: -24px;
-  z-index: 1;
-  pointer-events: none;
-  background-image: url("./assets/hero/waves-bg.jpg");
-  background-size: cover;
-  background-position: center bottom;
-  background-repeat: no-repeat;
-  /* will-change: transform; */
-  /* transform: scale(1.045); */
+.hero-sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  background-color: #070f0b;
+  isolation: isolate;
 }
 
-/* Bring the left crest into the composition while blending it into the sea. */
-.hero-wave-bg::before {
-  content: "";
-  position: absolute;
-  left: 15%;
-  bottom: 12%;
-  width: 130%;
-  aspect-ratio: 16 / 9;
-  background: url("./assets/hero/waves-bg.jpg") center / 100% 100% no-repeat;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 70%, transparent), linear-gradient(to bottom, transparent 25%, #000 52%, #000 78%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 12%, #000 70%, transparent), linear-gradient(to bottom, transparent 25%, #000 52%, #000 78%, transparent);
-  mask-composite: intersect;
-}
-
-/* Gentle top cream mist so nav & copy stay luminous and crisp */
-.hero-wave-bg::after {
-  content: "";
+/* Sky Layers (2-layer blend): Creamy Morning Mist -> Teal Dusk -> Deep Forest Night */
+.hero-sky-day,
+.hero-sky-night {
   position: absolute;
   inset: 0;
+  pointer-events: none;
+}
+
+.hero-sky-day {
+  z-index: 1;
   background: linear-gradient(
     180deg,
-    rgba(243, 239, 230, 0.52) 0%,
-    rgba(243, 239, 230, 0.12) 28%,
-    rgba(243, 239, 230, 0) 50%
+    #f6f4ef 0%,
+    #f5f2eb 44%,
+    #eaf0ec 76%,
+    #dae6e0 100%
   );
 }
 
+.hero-sky-night {
+  z-index: 1;
+  opacity: 0;
+  background: linear-gradient(
+    180deg,
+    #050a07 0%,
+    #0b1912 42%,
+    #12241b 74%,
+    #17291f 100%
+  );
+  will-change: opacity;
+}
+
+/* Starfield + Milky Way + Shooting Stars Canvas */
+.hero-stars-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  display: block;
+}
+
+/* Centered Editorial Hero Copy */
 .hero-copy {
   position: relative;
-  z-index: 12;
+  z-index: 14;
   max-width: 720px;
-  margin: 10px auto;
-  padding: 20px 24px 12px;
-  text-align: center;
-}
-
-.hero-eyebrow {
-  margin: 0 0 16px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
-}
-
-.eyebrow-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #6c8469;
-}
-
-.hero-subtitle {
+  width: 100%;
   margin: 0 auto;
-  max-width: 580px;
-  font-size: clamp(17px, 1.55vw, 21px);
-  line-height: 1.75;
-  color: var(--ink-primary);
-  font-family: var(--font-serif-cn);
-  font-weight: 500;
+  padding: clamp(78px, 10.5vh, 108px) 24px 8px;
+  text-align: center;
+  flex-shrink: 0;
 }
+
 .hero-subtitle-h1 {
   font-family: var(--font-serif-cn);
   letter-spacing: -0.024em;
-  color: var(--ink-primary);
+  color: var(--hero-ink-primary);
   text-wrap: balance;
   margin: 0 0 12px 0;
-  font-size: clamp(36px, 4.2vw, 58px);
+  font-size: clamp(34px, 4.4vw, 66px);
   font-weight: 500;
   line-height: 1.12;
 }
 
+.hero-subtitle-h1 em {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.hero-subtitle {
+  margin: 0 auto;
+  max-width: 570px;
+  font-size: clamp(13.5px, 1.12vw, 16px);
+  line-height: 1.72;
+  color: var(--hero-ink-secondary);
+  font-family: var(--font-sans);
+  font-weight: 400;
+}
+
+.hero-subtitle code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--hero-code-bg);
+  color: var(--hero-ink-primary);
+  border: 1px solid var(--hero-code-border);
+  padding: 0.12em 0.42em;
+  border-radius: 5px;
+}
+
 .hero-actions {
-  margin-top: 28px;
+  margin-top: clamp(16px, 2.4vh, 24px);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -341,20 +394,46 @@ code {
   transform: translateY(-2px);
 }
 
+/* Hero CTA Continuous Night-Inversion Overrides */
+.hero-actions .btn-primary {
+  background: var(--hero-btn-primary-bg);
+  color: var(--hero-btn-primary-fg);
+  border-color: var(--hero-btn-primary-border);
+  transition: transform 0.25s var(--ease-museum), box-shadow 0.25s var(--ease-museum);
+}
+
+.hero-actions .btn-primary:hover {
+  background: var(--hero-btn-primary-bg);
+  transform: translateY(-2px);
+}
+
+.hero-actions .btn-outline {
+  background: var(--hero-btn-outline-bg);
+  color: var(--hero-btn-outline-fg);
+  border-color: var(--hero-btn-outline-border);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 0.25s var(--ease-museum), box-shadow 0.25s var(--ease-museum);
+}
+
+.hero-actions .btn-outline:hover {
+  background: var(--hero-btn-outline-bg);
+  border-color: var(--hero-ink-primary);
+  transform: translateY(-2px);
+}
+
 /* ==========================================================================
-   HERO SANDWICHED WAVE STAGE (Tilted MP4 Wall Embedded Between Back & Front Waves)
+   HERO MARQUEE STAGE (Tilted Dual-Row Gallery — Speed Constant)
    ========================================================================== */
 .hero-stage {
   position: relative;
   width: 100%;
-  height: clamp(500px, 64vh, 650px);
-  margin-top: 0;
+  flex: 1;
+  min-height: 0;
   overflow: hidden;
-  z-index: 3;
+  z-index: 5;
 }
 
-/* Alpha-feathered horizontal & vertical masks on the card plane itself
-   so the misty ocean oil painting shows cleanly through the edges and gaps! */
 .marquee-mask-h {
   position: absolute;
   inset: 0;
@@ -362,19 +441,19 @@ code {
   -webkit-mask-image: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(0, 0, 0, 0.78) 6%,
-    #000 14%,
-    #000 86%,
-    rgba(0, 0, 0, 0.78) 94%,
+    rgba(0, 0, 0, 0.85) 5%,
+    #000 12%,
+    #000 88%,
+    rgba(0, 0, 0, 0.85) 95%,
     transparent 100%
   );
   mask-image: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(0, 0, 0, 0.78) 6%,
-    #000 14%,
-    #000 86%,
-    rgba(0, 0, 0, 0.78) 94%,
+    rgba(0, 0, 0, 0.85) 5%,
+    #000 12%,
+    #000 88%,
+    rgba(0, 0, 0, 0.85) 95%,
     transparent 100%
   );
 }
@@ -385,36 +464,37 @@ code {
   -webkit-mask-image: linear-gradient(
     180deg,
     transparent 0%,
-    rgba(0, 0, 0, 0.65) 12%,
-    #000 24%,
-    #000 95%,
+    rgba(0, 0, 0, 0.85) 8%,
+    #000 18%,
+    #000 94%,
     transparent 100%
   );
   mask-image: linear-gradient(
     180deg,
     transparent 0%,
-    rgba(0, 0, 0, 0.65) 12%,
-    #000 24%,
-    #000 95%,
+    rgba(0, 0, 0, 0.85) 8%,
+    #000 18%,
+    #000 94%,
     transparent 100%
   );
 }
 
 .marquee-plane {
   position: absolute;
-  inset: -12px -60px 28px -60px;
+  inset: -18px -60px clamp(130px, 21vh, 220px) -60px;
   display: flex;
   align-items: center;
   justify-content: center;
-  will-change: transform;
+  filter: brightness(calc(1 - var(--climb-k, 0) * 0.24));
+  will-change: filter;
 }
 
 .marquee-tilted-wrap {
   width: 118%;
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  transform: rotate(-7deg) translateY(-18px);
+  gap: 16px;
+  transform: rotate(-7deg) translateY(-16px);
   transform-origin: center center;
 }
 
@@ -427,8 +507,8 @@ code {
 .marquee-track {
   display: flex;
   align-items: stretch;
-  gap: 22px;
-  padding-right: 22px;
+  gap: 20px;
+  padding-right: 20px;
   flex-shrink: 0;
 }
 
@@ -468,13 +548,13 @@ code {
 
 .marquee-card {
   position: relative;
-  width: clamp(255px, 20.5vw, 312px);
+  width: clamp(186px, 18.2vw, 264px);
   aspect-ratio: 16 / 10;
   border-radius: 14px;
   overflow: hidden;
   background: #202220;
-  border: 1px solid rgba(255, 255, 255, 0.58);
-  box-shadow: 0 18px 36px -18px rgba(20, 22, 19, 0.34), 0 2px 6px rgba(20, 22, 19, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  box-shadow: 0 18px 36px -18px rgba(10, 14, 12, 0.36), 0 2px 8px rgba(10, 14, 12, 0.12);
   padding: 0;
   display: block;
   flex-shrink: 0;
@@ -483,8 +563,8 @@ code {
 
 .marquee-card:hover {
   transform: translateY(-8px) scale(1.03);
-  box-shadow: 0 28px 50px -16px rgba(20, 22, 19, 0.44);
-  border-color: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 28px 50px -16px rgba(10, 14, 12, 0.48);
+  border-color: rgba(255, 255, 255, 0.9);
   z-index: 4;
 }
 
@@ -505,7 +585,7 @@ code {
   gap: 6px;
   padding: 5px 11px;
   border-radius: 9999px;
-  background: rgba(24, 26, 24, 0.72);
+  background: rgba(24, 26, 24, 0.74);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   color: #f8f7f3;
@@ -527,63 +607,169 @@ code {
   opacity: 0.72;
 }
 
-/* Layer 3 (z-5): Soft Horizon Sea-Mist Veil (Seamless zero-edge radial fog!) */
-.hero-sea-mist {
+/* ==========================================================================
+   SNOW RIDGE FOREGROUND STAGE (2560x1440 Cover Projection + SVG Route + Climber)
+   ========================================================================== */
+.ridge-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ridge-world {
   position: absolute;
   top: 0;
-  left: -5%;
-  right: -5%;
-  height: 150px;
-  z-index: 5;
+  left: 0;
   pointer-events: none;
-  background:
-    radial-gradient(ellipse 52% 65% at 22% 48%, rgba(242, 237, 226, 0.42) 0%, rgba(242, 237, 226, 0) 72%),
-    radial-gradient(ellipse 55% 65% at 78% 44%, rgba(242, 237, 226, 0.40) 0%, rgba(242, 237, 226, 0) 72%);
+  transform-origin: 0 0;
+  filter: drop-shadow(0 -14px 36px rgba(9, 18, 13, 0.28));
   will-change: transform;
 }
 
-/* Layer 4 (z-7): Impasto Cresting Foreground Waves PNG (Tuned height so BOTH rows shine & embed!) */
-.hero-wave-fg-wrap {
+.ridge-photo {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -35%;
+  inset: 0;
+  width: 100%;
   height: 100%;
-  z-index: 7;
+  max-width: none !important;
+  max-height: none !important;
+  display: block;
+  user-select: none;
   pointer-events: none;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  overflow: visible;
+  filter: saturate(0.74) brightness(0.94) contrast(1.04);
+  will-change: filter;
 }
 
-.hero-wave-fg {
-  width: 106%;
-  max-width: none;
+.ridge-cold-tint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: #17291f;
+  opacity: 0;
+  -webkit-mask-image: url("./assets/hero/hero-snow-ridge-summit-dusk.webp");
+  -webkit-mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-image: url("./assets/hero/hero-snow-ridge-summit-dusk.webp");
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  will-change: opacity;
+}
+
+.ridge-route-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none !important;
+  max-height: none !important;
+  overflow: visible;
+  pointer-events: none;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.ridge-hit-area {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.ridge-path-dashed {
+  stroke: rgba(20, 20, 20, 0.55);
+  stroke-width: 3;
+  stroke-dasharray: 2 12;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+.ridge-path-walked {
+  stroke: #f0642d;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 1px 4px rgba(240, 100, 45, 0.42));
+  pointer-events: none;
+}
+
+.ridge-camp-halo {
+  fill: rgba(240, 100, 45, 0.26);
+  pointer-events: none;
+}
+
+.ridge-camp-dot {
+  fill: #f0642d;
+  stroke: rgba(255, 248, 240, 0.85);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+/* Draggable Orange-Shell Climber Button (role="slider") */
+.hero-climber {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 12;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  transform: translate(-50%, -94%);
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  outline: none;
+  will-change: left, top;
+}
+
+.hero-climber::before {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  border-radius: 9999px;
+}
+
+.hero-climber.is-dragging {
+  cursor: grabbing;
+}
+
+.hero-climber:focus-visible .hero-climber-img {
+  filter: drop-shadow(0 0 0 #f0642d) drop-shadow(0 0 10px rgba(240, 100, 45, 0.85));
+}
+
+.hero-climber-img {
+  width: 100%;
   height: auto;
   display: block;
   pointer-events: none;
   user-select: none;
-  will-change: transform;
-  transform: scale(1.055);
-  filter: drop-shadow(0 -10px 22px rgba(48, 66, 62, 0.16));
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.3));
+  transition: transform 0.2s var(--ease-museum);
 }
 
-/* Soft Seamless Transition from Sea Base to Atlas Warm Linen Canvas */
-.hero-bottom-blend {
+.hero-climber:hover .hero-climber-img {
+  transform: scale(1.03);
+}
+
+.hero-climber.is-dragging .hero-climber-img {
+  transform: scale(1.05);
+}
+
+/* Wind-Driven Snow Canvas */
+.hero-snow-canvas {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 58px;
-  z-index: 9;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 16;
   pointer-events: none;
-  background: linear-gradient(
-    0deg,
-    var(--bg-linen) 0%,
-    rgba(243, 239, 230, 0.68) 38%,
-    rgba(243, 239, 230, 0) 100%
-  );
+  display: block;
 }
 
 /* ==========================================================================
@@ -1179,6 +1365,7 @@ code {
    ========================================================================== */
 .colophon-section {
   padding: 20px 0 92px;
+  background: var(--bg-linen);
 }
 
 .colophon-card {
@@ -1793,24 +1980,89 @@ code {
   }
 }
 
-@media (max-width: 600px) {
-  .hero-wave-bg::before {
-    left: 6%;
-    bottom: 38%;
-    width: 200%;
+@media (max-width: 768px) {
+  .hero-section.hero-runway {
+    height: 210vh;
   }
 
-  .hero-wave-fg-wrap {
-    bottom: -10%;
+  .hero-copy {
+    padding: 74px 18px 6px;
   }
 
-  .hero-wave-fg {
-    width: 200%;
-    min-width: 700px;
+  .hero-subtitle-h1 {
+    font-size: clamp(24px, 7vw, 40px);
+    margin-bottom: 10px;
+  }
+
+  .hero-subtitle {
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  .hero-actions {
+    margin-top: 14px;
+    gap: 10px;
+  }
+
+  .hero-actions .btn-pill {
+    height: 38px;
+    padding: 0 16px;
+    font-size: 13px;
+  }
+
+  .marquee-plane {
+    inset: -12px -32px clamp(150px, 24vh, 220px) -32px;
+  }
+
+  .marquee-tilted-wrap {
+    gap: 12px;
+  }
+
+  .marquee-track {
+    gap: 14px;
+    padding-right: 14px;
+  }
+
+  .marquee-card {
+    width: 186px;
+    border-radius: 11px;
+  }
+
+  .brand-wordmark {
+    display: none;
+  }
+
+  .header-nav {
+    gap: 14px;
+  }
+
+  .nav-link {
+    font-size: 12.5px;
+  }
+
+  .nav-pill-cta {
+    padding: 6px 11px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 400px) {
+  .header-inner {
+    padding-left: 14px;
+    padding-right: 14px;
+    gap: 10px;
+  }
+
+  .header-nav {
+    gap: 10px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hero-section.hero-runway {
+    height: 100vh;
+    height: 100dvh;
+  }
   .marquee-row {
     animation: none;
   }
