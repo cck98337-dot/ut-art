@@ -12,7 +12,7 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./styles.css?v=waves-3" />
+  <link rel="stylesheet" href="./styles.css?v=ridge-4" />
 </head>
 <body>
   <!-- Subtle Paper Grain Overlay -->
@@ -50,59 +50,101 @@
   </header>
 
   <main id="top">
-    <!-- HERO SECTION: 4-Layer Wave-Embedded Gallery (Misty Wave BG -> Tilted MP4 Marquee -> Sea Mist -> Impasto Wave FG) -->
-    <section class="hero-section" id="heroSection">
-      <!-- Layer 1 (z-1): Distant Misty Oil-Painted Waves Backdrop (Behind Cards) -->
-      <div class="hero-wave-bg" id="heroWaveBg" aria-hidden="true"></div>
+    <!-- HERO SECTION: Climbing Snow Ridge Sticky Stage -->
+    <section class="hero-section hero-runway" id="heroSection">
+      <div class="hero-sticky" id="heroSticky">
+        <!-- Sky Layers (2-layer blend): Creamy Morning Mist -> Teal Dusk -> Deep Forest Night -->
+        <div class="hero-sky-day" id="heroSkyDay" aria-hidden="true"></div>
+        <div class="hero-sky-night" id="heroSkyNight" aria-hidden="true"></div>
 
-      <div class="hero-copy">
-        <h1 class="hero-subtitle-h1">把好设计写给 AI 看</h1>
-        <p class="hero-subtitle">
-          收录精选网页设计系统提示词与实机演示视频，一键复制完整
-          <code>DESIGN.md</code>，重塑 AI 生成网站的审美上限。持续更新中...
-        </p>
-        <div class="hero-actions">
-          <a href="#atlas" class="btn-pill btn-primary">
-            <span>探索馆藏图鉴</span>
-            <span class="btn-icon" aria-hidden="true">↓</span>
-          </a>
-          <button type="button" class="btn-pill btn-outline" id="heroIndexBtn">
-            <span>切换目录视图</span>
-          </button>
+        <!-- Starfield & Milky Way + Meteors Canvas -->
+        <canvas class="hero-stars-canvas" id="heroStarsCanvas" aria-hidden="true"></canvas>
+
+        <!-- Hero Centered Editorial Copy -->
+        <div class="hero-copy" id="heroCopy">
+          <h1 class="hero-subtitle-h1">把好设计写给 <em>AI</em> 看</h1>
+          <p class="hero-subtitle">
+            收录精选网页设计系统提示词与实机演示视频，一键复制完整
+            <code>DESIGN.md</code>，重塑 AI 生成网站的审美上限。持续更新中…
+          </p>
+          <div class="hero-actions">
+            <a href="#atlas" class="btn-pill btn-primary" id="heroExploreBtn">
+              <span>探索馆藏图鉴</span>
+              <span class="btn-icon" aria-hidden="true">↓</span>
+            </a>
+            <button type="button" class="btn-pill btn-outline" id="heroIndexBtn">
+              <span>切换目录视图</span>
+            </button>
+          </div>
         </div>
-      </div>
 
-      <!-- Interactive Sandwiched Wave Stage -->
-      <div class="hero-stage" id="heroStage">
-        <!-- Layer 2 (z-3): Opposing Tilted MP4 Showcase Rows (Alpha-feathered edges so waves show through!) -->
-        <div class="marquee-mask-h">
-          <div class="marquee-mask-v">
-            <div class="marquee-plane" id="marqueePlane">
-              <div class="marquee-tilted-wrap" id="marqueeTiltedWrap">
-                <div class="marquee-row marquee-row--left" id="marqueeRow1" aria-label="精选作品第一排展示"></div>
-                <div class="marquee-row marquee-row--right" id="marqueeRow2" aria-label="精选作品第二排展示"></div>
+        <!-- Opposing Tilted Marquee Showcase Stage (Unchanged Dual-Row Motion) -->
+        <div class="hero-stage" id="heroStage">
+          <div class="marquee-mask-h">
+            <div class="marquee-mask-v">
+              <div class="marquee-plane" id="marqueePlane">
+                <div class="marquee-tilted-wrap" id="marqueeTiltedWrap">
+                  <div class="marquee-row marquee-row--left" id="marqueeRow1" aria-label="精选作品第一排展示"></div>
+                  <div class="marquee-row marquee-row--right" id="marqueeRow2" aria-label="精选作品第二排展示"></div>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Layer 3 (z-5): Soft Horizon Sea-Mist Veil (Melts Row 1 upper edge into the misty sky) -->
-        <div class="hero-sea-mist" id="heroSeaMist" aria-hidden="true"></div>
+        <!-- Snow Ridge Foreground Stage (Cover-projected 2560x1440 coordinate space) -->
+        <div class="ridge-stage" id="ridgeStage">
+          <div class="ridge-world" id="ridgeWorld">
+            <img
+              src="./assets/hero/hero-snow-ridge-summit-dusk.webp"
+              alt=""
+              class="ridge-photo"
+              id="ridgePhoto"
+              loading="eager"
+              decoding="sync"
+              draggable="false"
+            />
+            <div class="ridge-cold-tint" id="ridgeColdTint" aria-hidden="true"></div>
+          </div>
 
-        <!-- Layer 4 (z-7): Impasto Cresting Foreground Waves PNG (Click-through occlusion in front of cards!) -->
-        <div class="hero-wave-fg-wrap" aria-hidden="true">
-          <img
-            src="./assets/hero/waves-fg.png"
-            alt=""
-            class="hero-wave-fg"
-            id="heroWaveFg"
-            loading="eager"
-            decoding="sync"
-          />
+          <svg
+            class="ridge-route-svg"
+            id="ridgeRouteSvg"
+            viewBox="0 0 2560 1440"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <polygon class="ridge-hit-area" id="ridgeHitArea" fill="transparent" />
+            <path class="ridge-path-dashed" id="ridgePathDashed" fill="none" />
+            <path class="ridge-path-walked" id="ridgePathWalked" fill="none" />
+            <circle class="ridge-camp-halo" id="ridgeCampHalo" cx="180" cy="1040" r="14" />
+            <circle class="ridge-camp-dot" id="ridgeCampDot" cx="180" cy="1040" r="8" />
+          </svg>
+
+          <button
+            type="button"
+            class="hero-climber"
+            id="heroClimber"
+            role="slider"
+            aria-label="沿雪脊攀登，拖动登山者或按左右方向键前进与后退"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+          >
+            <img
+              src="./assets/hero/hero-climber-orange-shell-cutout.webp"
+              alt="攀登雪脊的登山者"
+              class="hero-climber-img"
+              id="heroClimberImg"
+              loading="eager"
+              decoding="sync"
+              draggable="false"
+            />
+          </button>
         </div>
 
-        <!-- Seamless Bottom Blend into Atlas Warm Linen -->
-        <div class="hero-bottom-blend" aria-hidden="true"></div>
+        <!-- Wind-Driven Snow Canvas -->
+        <canvas class="hero-snow-canvas" id="heroSnowCanvas" aria-hidden="true"></canvas>
       </div>
     </section>
 
@@ -328,7 +370,7 @@
   <!-- Museum Toast Feedback -->
   <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
 
-  <script src="./wave-parallax.js"></script>
+  <script src="./snow-ridge.js?v=ridge-3"></script>
   <script src="./app.js?v=catalog-2"></script>
 </body>
 </html>
